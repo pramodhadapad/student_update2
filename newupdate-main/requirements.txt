@@ -1,0 +1,10 @@
+flask
+Flask-PyMongo
+python-dotenv
+pyjwt
+bcrypt
+werkzeug
+email_validator
+requests
+Flask-Mail
+Flask-APScheduler

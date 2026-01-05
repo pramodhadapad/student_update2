@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card mt-4">
+            <div class="card-header">
+                <h4>Submit Assignment: {{ assignment.title }}</h4>
+            </div>
+            <div class="card-body">
+                <p><strong>Description:</strong> {{ assignment.description }}</p>
+                <p><strong>Deadline:</strong> {{ assignment.deadline }}</p>
+
+                <hr>
+
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">UUCMS Number</label>
+                        <input type="text" name="uucms_number" class="form-control" placeholder="Enter your UUCMS No."
+                            required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="file" class="form-label">Upload PDF Submission</label>
+                        <input class="form-control" type="file" id="file" name="file" accept=".pdf" required>
+                        <div class="form-text">Max size 100MB. PDF only.</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-success">Submit</button>
+                    <a href="{{ url_for('student.dashboard') }}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

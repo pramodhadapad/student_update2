@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-6 mb-4">
+        <div class="card bg-primary text-white h-100">
+            <div class="card-body">
+                <i class="fs-1 bi bi-people"></i>
+                <h5 class="card-title mt-3">Total Users</h5>
+                <h2 class="display-4">{{ users_count }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 mb-4">
+        <div class="card bg-success text-white h-100">
+            <div class="card-body">
+                <i class="fs-1 bi bi-file-earmark-text"></i>
+                <h5 class="card-title mt-3">Total Assignments</h5>
+                <h2 class="display-4">{{ assignments_count }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card mt-4">
+    <div class="card-header">
+        <h4>System Activity</h4>
+    </div>
+    <div class="card-body">
+        <p>Activity logs would go here...</p>
+        <!-- Placeholder for analytics -->
+    </div>
+</div>
+{% endblock %}

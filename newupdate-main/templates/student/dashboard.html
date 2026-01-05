@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2 class="mb-4">Student Dashboard</h2>
+
+<div class="row">
+    {% for assignment in assignments %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <h5 class="card-title">{{ assignment.title }}</h5>
+                    <div>
+                        <span class="badge bg-secondary me-1">Year {{ assignment.year }} - Sem {{ assignment.semester
+                            }}</span>
+                        {% if assignment.submission_status == 'Submitted' %}
+                        <span class="badge bg-success">Submitted</span>
+                        {% else %}
+                        <span class="badge bg-warning text-dark">Pending</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <h6 class="card-subtitle mb-2 text-muted">{{ assignment.subject }}</h6>
+                <p class="card-text">{{ assignment.description }}</p>
+
+                {% if assignment.attachment_path %}
+                <p>
+                    <a href="{{ url_for('teacher.download_file', filename=assignment.attachment_path) }}"
+                        class="btn btn-sm btn-outline-info" target="_blank">
+                        <i class="bi bi-paperclip"></i> Download Attachment
+                    </a>
+                </p>
+                {% endif %}
+
+                <p class="small text-muted">Deadline: {{ assignment.deadline }}</p>
+
+                {% if assignment.grade %}
+                <div class="alert alert-info mt-3">
+                    <strong>Grade:</strong> {{ assignment.grade.score }}/10<br>
+                    <strong>Comments:</strong> {{ assignment.grade.comments }}
+                </div>
+                {% endif %}
+
+                <a href="{{ url_for('student.submit_assignment', assignment_id=assignment._id) }}"
+                    class="btn btn-outline-primary mt-2">
+                    {% if assignment.submission_status == 'Submitted' %}
+                    Update Submission
+                    {% else %}
+                    Submit Assignment
+                    {% endif %}
+                </a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info">No assignments found.</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

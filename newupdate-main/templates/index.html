@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chetan Business School - Learning Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/welcome.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Animated Background Image -->
+    <div class="bg-fluid"></div>
+
+    <nav class="welcome-nav">
+        <div class="brand">CBS PORTAL</div>
+        <div class="nav-links">
+            <a href="{{ url_for('auth.login') }}" class="btn-login">Login</a>
+            <a href="{{ url_for('auth.register') }}" class="btn-register">Register</a>
+            <button id="themeToggle" class="theme-toggle-btn" title="Toggle Theme" style="margin-left: 20px;">
+                <i class="bi bi-moon-fill" id="themeIcon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Streamline Your<br>Academic Journey</h1>
+            <p class="hero-subtitle">Experience a seamless assignment management capability. Teachers assign, students
+                defy limits.</p>
+            <div class="cta-group">
+                <a href="{{ url_for('auth.register') }}" class="cta-btn cta-primary">Get Started</a>
+                <a href="#features" class="cta-btn cta-secondary">Learn More</a>
+            </div>
+        </div>
+
+        <!-- Animation Stage -->
+        <div class="animation-stage">
+            <a href="https://chetanbschool.org/" target="_blank" class="node teacher-node"
+                style="text-decoration: none;">
+                <i class="bi bi-person-video3 icon" style="color: #6366f1;"></i>
+            </a>
+
+            <!-- Packets -->
+            <div class="packet"></div>
+            <div class="packet"></div>
+            <div class="packet"></div>
+
+            <a href="https://chetanbschool.org/contact-us/" target="_blank" class="node student-node"
+                style="text-decoration: none;">
+                <i class="bi bi-mortarboard-fill icon" style="color: #ec4899;"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Showcase Section -->
+    <section class="showcase-section">
+        <h2 class="hero-subtitle" style="color: white; margin-bottom: 50px;">A Premium Experience for Modern Education
+        </h2>
+        <img src="{{ url_for('static', filename='images/showcase.png') }}" alt="Dashboard Showcase"
+            class="showcase-img">
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" style="background: #000;">
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="bi bi-lightning-charge-fill feature-icon"></i>
+                <h3 class="feature-title">Instant Notifications</h3>
+                <p class="feature-desc">Students get real-time email alerts as soon as an assignment is posted or when a
+                    deadline approaches.</p>
+            </div>
+            <div class="feature-card">
+                <i class="bi bi-grid-1x2-fill feature-icon" style="color: var(--secondary-color)"></i>
+                <h3 class="feature-title">Organized Dashboard</h3>
+                <p class="feature-desc">A clean, bento-grid inspired interface for specific assignment tracking across
+                    all semesters.</p>
+            </div>
+            <div class="feature-card">
+                <i class="bi bi-shield-lock-fill feature-icon" style="color: var(--accent-color)"></i>
+                <h3 class="feature-title">Secure Submissions</h3>
+                <p class="feature-desc">Upload your PDFs securely. Teachers can view, grade, and provide feedback
+                    instantly.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p class="developer-name">Developed by <span class="highlight">PRAMOD HADAPAD</span></p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/pramod-hadapad-287627224" target="_blank"
+                    class="social-icon linkedin">
+                    <i class="bi bi-linkedin"></i>
+                </a>
+                <a href="https://www.instagram.com/young__monk_?igsh=cml1dm90OW9tb2hi" target="_blank"
+                    class="social-icon instagram">
+                    <i class="bi bi-instagram"></i>
+                </a>
+            </div>
+            <p class="copyright">&copy; 2026 Chetan Business School. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Fade In
+        gsap.from(".hero-title", { duration: 1, y: 50, opacity: 0, ease: "power3.out" });
+        gsap.from(".hero-subtitle", { duration: 1, y: 30, opacity: 0, ease: "power3.out", delay: 0.2 });
+        gsap.from(".cta-group", { duration: 1, y: 30, opacity: 0, ease: "power3.out", delay: 0.4 });
+        gsap.from(".node", { duration: 1, scale: 0, opacity: 0, ease: "back.out(1.7)", delay: 0.6, stagger: 0.2 });
+
+        // Continuous Flow Animation (Teacher -> Student)
+        const packets = document.querySelectorAll('.packet');
+        packets.forEach((packet, i) => {
+            gsap.to(packet, {
+                duration: 2,
+                x: window.innerWidth * 0.6, // Approximate distance
+                opacity: [0, 1, 1, 0], // Fade in then out
+                ease: "power1.inOut",
+                repeat: -1,
+                delay: i * 0.8 // Stagger start
+            });
+
+            // Add a little y-wobble
+            gsap.to(packet, {
+                y: -50,
+                duration: 1,
+                yoyo: true,
+                repeat: -1,
+                ease: "sine.inOut",
+                delay: i * 0.8
+            });
+        });
+
+        // Feature Cards Scroll Animation
+        gsap.from(".feature-card", {
+            scrollTrigger: {
+                trigger: "#features",
+                start: "top 80%"
+            },
+            y: 100,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: "power3.out"
+        });
+
+        // Blob Animation
+        gsap.to(".blob-1", { x: 100, y: 100, duration: 10, repeat: -1, yoyo: true, ease: "sine.inOut" });
+        gsap.to(".blob-2", { x: -100, y: -100, duration: 8, repeat: -1, yoyo: true, ease: "sine.inOut" });
+        gsap.to(".blob-3", { scale: 1.5, duration: 12, repeat: -1, yoyo: true, ease: "sine.inOut" });
+
+        // Theme Toggle Logic
+        const toggleBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        // Check local storage for theme
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', savedTheme);
+        updateIcon(savedTheme);
+
+        toggleBtn.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+
+        function updateIcon(theme) {
+            if (theme === 'dark') {
+                themeIcon.classList.remove('bi-moon-fill');
+                themeIcon.classList.add('bi-sun-fill');
+            } else {
+                themeIcon.classList.remove('bi-sun-fill');
+                themeIcon.classList.add('bi-moon-fill');
+            }
+        }
+    </script>
+</body>
+
+</html>

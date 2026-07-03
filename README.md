@@ -165,12 +165,12 @@ Add screenshots of your application here.
 
 ---
 
-## 👨‍💻 Author
+## 👨‍💻 DEVELOPER
 
 **Pramod Hadapad**
 
 - GitHub: https://github.com/pramodhadapad
-- LinkedIn: https://linkedin.com/in/pramod-hadapad
+- LinkedIn: www.linkedin.com/in/pramod-hadapad-287627224
 
 ---
 
